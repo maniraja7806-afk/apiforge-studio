@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Sample Inventory API
+  version: 1.0.0
+  description: Sample OpenAPI 3.0 YAML fixture for APIForge Studio import
+servers:
+  - url: http://127.0.0.1:4010
+paths:
+  /health:
+    get:
+      summary: Service Health
+      tags: [System]
+      responses:
+        '200':
+          description: Healthy
+  /api/users:
+    get:
+      summary: List Users
+      tags: [Users]
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+          example: 1
+      responses:
+        '200':
+          description: Array of users
+    post:
+      summary: Create User
+      tags: [Users]
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Ada Lovelace
+              role: architect
+      responses:
+        '201':
+          description: Created
